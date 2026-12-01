@@ -1,6 +1,8 @@
 {
 	"$schema": "node_modules/wrangler/config-schema.json",
 	"name": "kobe-in-your-pocket-backend",
+	// デプロイ先の Cloudflare アカウント（ID は秘密ではない）
+	"account_id": "ba3db400d51dae1ba6dafb6234add199",
 	"main": "src/index.ts",
 	"compatibility_date": "2026-11-27",
 	"compatibility_flags": ["nodejs_compat"],
@@ -8,12 +10,12 @@
 		"enabled": true
 	},
 	// Supabase (Postgres) へは Hyperdrive 経由で接続する
-	// 本番: `wrangler hyperdrive create kobe-supabase --connection-string="<Supabase の接続文字列>"` で得た id に置き換える
+	// 本番: Hyperdrive 設定 kobe-supabase（Supabase の Session pooler :5432 に接続）
 	// ローカル: localConnectionString（`supabase start` の既定値）か、環境変数 CLOUDFLARE_HYPERDRIVE_LOCAL_CONNECTION_STRING_HYPERDRIVE を使う
 	"hyperdrive": [
 		{
 			"binding": "HYPERDRIVE",
-			"id": "00000000000000000000000000000000",
+			"id": "6839b69a8f7a4b1a82f8a099a1744c0a",
 			"localConnectionString": "postgresql://postgres:postgres@127.0.0.1:54322/postgres"
 		}
 	],
