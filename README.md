@@ -21,12 +21,14 @@ Node.js 22 以上と **npm 11** が必要です（npm 10 は依存解決でエ�
 ```sh
 npm install -g npm@11
 npm install
-cp .dev.vars.example .dev.vars   # AWS の認証情報などを入れる
+cp .dev.vars.example .dev.vars   # AWS の認証情報を入れる
+cp .env.example .env             # Supabase の接続文字列を入れる
 npm run dev                      # http://localhost:8787
 ```
 
-ローカルの DB は `supabase start` で起動した Postgres（`127.0.0.1:54322`）に Hyperdrive の `localConnectionString` でつながります。
-別の DB を使う場合は環境変数 `CLOUDFLARE_HYPERDRIVE_LOCAL_CONNECTION_STRING_HYPERDRIVE` で上書きできます。
+- `.env` の `CLOUDFLARE_HYPERDRIVE_LOCAL_CONNECTION_STRING_HYPERDRIVE` を設定すると、`wrangler dev` の Hyperdrive が Supabase につながります。未設定なら `supabase start` のローカル Postgres（`127.0.0.1:54322`）を使います。
+- Supabase の接続文字列は **Session pooler（ポート 5432）** を使います。Transaction pooler（6543）は Hyperdrive の接続プールと二重になるため使いません。
+- AWS のキーは IAM ユーザー `kobe-backend-workers` のものを使います（権限は `kobe-in-your-pocket-media/uploads/*` への `PutObject` などだけ）。
 
 ## コマンド
 
@@ -47,12 +49,12 @@ npm run dev                      # http://localhost:8787
 # Supabase への Hyperdrive を作成し、出力された id を wrangler.jsonc の hyperdrive[0].id に入れる
 npx wrangler hyperdrive create kobe-supabase --connection-string="<Supabase の接続文字列>"
 
-# シークレット
+# シークレット（IAM ユーザー kobe-backend-workers のアクセスキー）
 npx wrangler secret put AWS_ACCESS_KEY_ID
 npx wrangler secret put AWS_SECRET_ACCESS_KEY
 ```
 
-`S3_BUCKET` / `S3_REGION` は `wrangler.jsonc` の `vars` で設定します。
+`S3_BUCKET`（`kobe-in-your-pocket-media`）と `S3_REGION`（`ap-northeast-1`）は `wrangler.jsonc` の `vars` で設定しています。
 
 ## ディレクトリ構成（Onion Architecture + CQRS-lite）
 
