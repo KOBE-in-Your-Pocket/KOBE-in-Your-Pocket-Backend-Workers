@@ -71,5 +71,3 @@ src/
 ```
 
 コンテキスト: `tourism` / `manner` / `evacuation` / `contentsubmission` / `user`
-
-詳しい方針は [AGENTS.md](AGENTS.md) を参照してください。
