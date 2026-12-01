@@ -16,21 +16,10 @@ declare namespace Cloudflare {
 }
 interface Env extends __BaseEnv_Env {}
 type StringifyValues<EnvType extends Record<string, unknown>> = {
-	[Binding in keyof EnvType]: EnvType[Binding] extends string
-		? EnvType[Binding]
-		: string;
+	[Binding in keyof EnvType]: EnvType[Binding] extends string ? EnvType[Binding] : string;
 };
 declare namespace NodeJS {
-	interface ProcessEnv
-		extends StringifyValues<
-			Pick<
-				Cloudflare.Env,
-				| "S3_BUCKET"
-				| "S3_REGION"
-				| "AWS_ACCESS_KEY_ID"
-				| "AWS_SECRET_ACCESS_KEY"
-			>
-		> {}
+	interface ProcessEnv extends StringifyValues<Pick<Cloudflare.Env, "S3_BUCKET" | "S3_REGION" | "AWS_ACCESS_KEY_ID" | "AWS_SECRET_ACCESS_KEY">> {}
 }
 declare module "*.txt" {
 	const value: string;
