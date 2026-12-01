@@ -1,0 +1,28 @@
+{
+	"$schema": "node_modules/wrangler/config-schema.json",
+	"name": "kobe-in-your-pocket-backend",
+	"main": "src/index.ts",
+	"compatibility_date": "2026-11-27",
+	"compatibility_flags": ["nodejs_compat"],
+	"observability": {
+		"enabled": true
+	},
+	// Supabase (Postgres) へは Hyperdrive 経由で接続する
+	// 本番: `wrangler hyperdrive create kobe-supabase --connection-string="<Supabase の接続文字列>"` で得た id に置き換える
+	// ローカル: localConnectionString（`supabase start` の既定値）か、環境変数 CLOUDFLARE_HYPERDRIVE_LOCAL_CONNECTION_STRING_HYPERDRIVE を使う
+	"hyperdrive": [
+		{
+			"binding": "HYPERDRIVE",
+			"id": "00000000000000000000000000000000",
+			"localConnectionString": "postgresql://postgres:postgres@127.0.0.1:54322/postgres"
+		}
+	],
+	// 画像は AWS S3 に保存する。認証情報は secret で渡す（ローカル: .dev.vars / 本番: `wrangler secret put`）
+	"secrets": {
+		"required": ["AWS_ACCESS_KEY_ID", "AWS_SECRET_ACCESS_KEY"]
+	},
+	"vars": {
+		"S3_BUCKET": "",
+		"S3_REGION": "ap-northeast-1"
+	}
+}

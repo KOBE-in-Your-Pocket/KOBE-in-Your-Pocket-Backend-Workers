@@ -1,0 +1,52 @@
+{
+	"name": "kobe-in-your-pocket-backend-workers",
+	"version": "0.1.0",
+	"private": true,
+	"type": "module",
+	"description": "KOBE in Your Pocket backend API on Cloudflare Workers (Hono + TypeScript)",
+	"packageManager": "npm@11.21.3",
+	"engines": {
+		"node": ">=22"
+	},
+	"scripts": {
+		"dev": "wrangler dev",
+		"deploy": "wrangler deploy --minify",
+		"cf-typegen": "wrangler types --strict-vars=false",
+		"typecheck": "tsc --noEmit",
+		"lint": "biome check .",
+		"format": "biome check --write .",
+		"test": "vitest run",
+		"test:watch": "vitest"
+	},
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/KOBE-in-Your-Pocket/KOBE-in-Your-Pocket-Backend-Workers.git"
+	},
+	"license": "UNLICENSED",
+	"dependencies": {
+		"@hono/zod-openapi": "^1.6.3",
+		"aws4fetch": "^1.0.20",
+		"drizzle-orm": "^0.45.4",
+		"hono": "^4.13.23",
+		"postgres": "^4.2.0",
+		"zod": "^4.6.7"
+	},
+	"devDependencies": {
+		"@biomejs/biome": "^2.6.9",
+		"@cloudflare/vitest-plugin": "^1.10.1",
+		"@types/node": "^26.6.11",
+		"drizzle-kit": "^0.31.11",
+		"typescript": "^7.0.2",
+		"vitest": "^4.1.0",
+		"wrangler": "^4.169.1"
+	},
+	"allowScripts": {
+		"esbuild@0.18.20": true,
+		"esbuild@0.25.12": true,
+		"esbuild@0.28.1": true,
+		"esbuild@0.28.2": true,
+		"workerd@1.20260815.1": true,
+		"workerd@1.20261127.1": true,
+		"fsevents": false
+	}
+}

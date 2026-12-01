@@ -1,0 +1,4 @@
+# ローカル開発用のシークレット。`cp .dev.vars.example .dev.vars` して値を入れる（.dev.vars はコミットしない）
+# 本番は `wrangler secret put <NAME>` で設定する
+AWS_ACCESS_KEY_ID=
+AWS_SECRET_ACCESS_KEY=
