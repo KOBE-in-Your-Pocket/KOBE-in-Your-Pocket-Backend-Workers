@@ -8,6 +8,13 @@ export const UserProfileResponse = z
 	})
 	.openapi("UserProfileResponse");
 
+export const UpdateProfileRequest = z
+	.object({
+		name: z.string().min(1).max(100).optional().openapi({ description: "User name (1-100 characters)" }),
+		iconUrl: z.string().url().nullable().optional().openapi({ description: "User icon URL" }),
+	})
+	.openapi("UpdateProfileRequest");
+
 export const UserErrorResponse = z
 	.object({
 		error: z.string().openapi({ description: "Error code" }),

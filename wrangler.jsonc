@@ -19,7 +19,7 @@
 	],
 	// 画像は AWS S3 に保存する。認証情報は secret で渡す（ローカル: .dev.vars / 本番: `wrangler secret put`）
 	"secrets": {
-		"required": ["SUPABASE_URL", "SUPABASE_ANON_KEY"]
+		"required": ["SUPABASE_URL", "SUPABASE_ANON_KEY", "SUPABASE_SERVICE_ROLE_KEY"]
 	},
 	"vars": {
 		"S3_BUCKET": "kobe-in-your-pocket-media",

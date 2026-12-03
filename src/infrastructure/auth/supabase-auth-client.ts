@@ -1,6 +1,7 @@
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
 
 type AuthEnv = Pick<Env, "SUPABASE_URL" | "SUPABASE_ANON_KEY">;
+type AdminAuthEnv = Pick<Env, "SUPABASE_URL" | "SUPABASE_SERVICE_ROLE_KEY">;
 
 /**
  * 認証エラー（HTTP ステータスコード付き）
@@ -105,4 +106,28 @@ export const signInWithApple = async (
 		name: data.user.user_metadata?.full_name ?? data.user.user_metadata?.name,
 		avatarUrl: data.user.user_metadata?.avatar_url,
 	};
+};
+
+/**
+ * Supabase Admin クライアントを作成する（ユーザー削除などの管理操作用）
+ */
+export const createSupabaseAdminClient = (env: AdminAuthEnv): SupabaseClient => {
+	return createClient(env.SUPABASE_URL, env.SUPABASE_SERVICE_ROLE_KEY, {
+		auth: {
+			autoRefreshToken: false,
+			persistSession: false,
+			detectSessionInUrl: false,
+		},
+	});
+};
+
+/**
+ * Supabase Auth からユーザーを削除する
+ */
+export const deleteAuthUser = async (supabase: SupabaseClient, userId: string): Promise<void> => {
+	const { error } = await supabase.auth.admin.deleteUser(userId);
+
+	if (error) {
+		throw new AuthError(error.message, error.status ?? 500);
+	}
 };

@@ -1,6 +1,9 @@
 import { AwsClient } from "aws4fetch";
 
-type S3Env = Pick<Env, "S3_BUCKET" | "S3_REGION" | "AWS_ACCESS_KEY_ID" | "AWS_SECRET_ACCESS_KEY">;
+type S3Env = Pick<Env, "S3_BUCKET" | "S3_REGION"> & {
+	AWS_ACCESS_KEY_ID: string;
+	AWS_SECRET_ACCESS_KEY: string;
+};
 
 const DEFAULT_EXPIRES_SECONDS = 300;
 

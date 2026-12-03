@@ -40,4 +40,8 @@ export class DrizzleUserRepository implements UserRepository {
 				},
 			});
 	}
+
+	async delete(id: UserId): Promise<void> {
+		await this.db.delete(users).where(eq(users.id, id.value));
+	}
 }
