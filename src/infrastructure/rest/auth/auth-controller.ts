@@ -1,11 +1,35 @@
 import { createRoute, OpenAPIHono } from "@hono/zod-openapi";
 import { LoginWithAppleCommand } from "../../../application/user/command/LoginWithAppleCommand";
 import { LoginWithGoogleCommand } from "../../../application/user/command/LoginWithGoogleCommand";
+import { authMiddleware } from "../../auth/auth-middleware";
 import { AuthError, createSupabaseAuthClient } from "../../auth/supabase-auth-client";
 import { createDb } from "../../persistence/db";
 import { DrizzleUserRepository } from "../../persistence/user/drizzle-user-repository";
 import type { AppEnv } from "../app";
 import { AppleLoginRequest, AuthErrorResponse, GoogleLoginRequest, SessionResponse } from "./auth-schemas";
+
+const logoutRoute = createRoute({
+	method: "post",
+	path: "/auth/logout",
+	tags: ["auth"],
+	summary: "ログアウト",
+	description: "現在のセッションを無効化してログアウトする",
+	security: [{ Bearer: [] }],
+	middleware: [authMiddleware] as const,
+	responses: {
+		204: {
+			description: "ログアウト成功",
+		},
+		401: {
+			description: "認証エラー",
+			content: { "application/json": { schema: AuthErrorResponse } },
+		},
+		500: {
+			description: "サーバーエラー",
+			content: { "application/json": { schema: AuthErrorResponse } },
+		},
+	},
+});
 
 const googleLoginRoute = createRoute({
 	method: "post",
@@ -107,6 +131,22 @@ export const authRoutes = new OpenAPIHono<AppEnv>()
 				return c.json({ error: "AUTH_ERROR", message: error.message }, error.statusCode as 401 | 500);
 			}
 			console.error("Apple login error:", error);
+			return c.json({ error: "INTERNAL_SERVER_ERROR", message: "Internal Server Error" }, 500);
+		}
+	})
+	.openapi(logoutRoute, async (c) => {
+		try {
+			const supabase = createSupabaseAuthClient(c.env);
+			const { error } = await supabase.auth.signOut();
+
+			if (error) {
+				console.error("Logout error:", error);
+				return c.json({ error: "LOGOUT_ERROR", message: error.message }, 500);
+			}
+
+			return c.body(null, 204);
+		} catch (error) {
+			console.error("Logout error:", error);
 			return c.json({ error: "INTERNAL_SERVER_ERROR", message: "Internal Server Error" }, 500);
 		}
 	});
