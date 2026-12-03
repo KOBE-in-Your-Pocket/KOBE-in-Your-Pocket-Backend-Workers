@@ -2,6 +2,7 @@ import { OpenAPIHono } from "@hono/zod-openapi";
 import { cors } from "hono/cors";
 import { HTTPException } from "hono/http-exception";
 import { secureHeaders } from "hono/secure-headers";
+import { authRoutes } from "./auth/auth-controller";
 import { healthRoutes } from "./health/health-controller";
 
 export type AppEnv = { Bindings: Env };
@@ -13,6 +14,7 @@ export const createApp = () => {
 	app.use("/api/*", cors());
 
 	app.route("/api/v1", healthRoutes);
+	app.route("/api/v1", authRoutes);
 
 	app.doc31("/openapi.json", {
 		openapi: "3.1.0",
