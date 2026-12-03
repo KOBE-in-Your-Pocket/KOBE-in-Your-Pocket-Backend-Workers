@@ -14,3 +14,4 @@ coverage/
 # AI エージェント向けの指示はローカルだけに置く
 AGENTS.md
 CLAUDE.md
+supabase/
