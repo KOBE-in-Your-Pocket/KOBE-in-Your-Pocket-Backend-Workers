@@ -35,7 +35,8 @@ npm run dev                      # http://localhost:8787
 | コマンド | 内容 |
 |---|---|
 | `npm run dev` | ローカル起動（wrangler dev） |
-| `npm test` | テスト |
+| `npm test` | ユニットテスト（Workers ランタイム上で実行） |
+| `npm run test:e2e` | E2E テスト（Worker をローカルで起動し、HTTP でリクエストして確かめる） |
 | `npm run lint` / `npm run format` | Biome のチェック / 自動整形 |
 | `npm run typecheck` | 型チェック |
 | `npm run cf-typegen` | `wrangler.jsonc` からバインディングの型（`worker-configuration.d.ts`）を再生成 |

@@ -16,7 +16,8 @@
 		"lint": "biome check .",
 		"format": "biome check --write .",
 		"test": "vitest run",
-		"test:watch": "vitest"
+		"test:watch": "vitest",
+		"test:e2e": "vitest run --config vitest.e2e.config.ts"
 	},
 	"repository": {
 		"type": "git",
